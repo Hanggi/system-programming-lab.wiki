@@ -83,21 +83,23 @@ then executed.
 
 __ELF__: Executable and Linkable Format.
 
+> Standard binary format for object files.
 
 ## 7.4 Relocatable Object Files
 
+Typical ELF relocatable object file.
 ```
-ELF header
-.text
-.rodata
-.data
-.bss
-.symtab
-.rel.text
-.rel.data
-.debug
-.line
-.strtab
+ELF header          //
+.text               //
+.rodata             //
+.data               //
+.bss                //
+.symtab             //
+.rel.text           //
+.rel.data           //
+.debug              //
+.line               //
+.strtab             //
 Section header table
 ```
 
