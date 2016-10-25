@@ -171,5 +171,14 @@ void unsetenv(const char *name);
 // Returns: nothing
 ```
 
+## 8.5 Signal
+
+A _signal_ is a small message that notifies a process that an event of some type has occurred in the system.
+
+The transfer of a signal to a destination process occurs in two distinct steps:
+1. _Sending a signal_
+2. _Receiving a signal_
+
+
 
 
