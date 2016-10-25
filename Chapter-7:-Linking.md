@@ -243,3 +243,15 @@ machine type, etc.
   * Info for symbolic debugging (gcc -g)
   * Section header table
   * Offsets and sizes of each section
+
+
+## 7.10 Dynamic Linking with Shared Libraries
+
+> * Static libraries have the following disadvantages:
+>   * Duplication in the stored executables (every function need std libc)
+>   * Duplication in the running executables
+>   * Minor bug fixes of system libraries require each application to explicitly relink
+> * Modern solution: Shared Libraries
+>   * Object files that contain code and data that are loaded and linked into
+an application dynamically, at either load-time or run-time
+>   * Also called: dynamic link libraries, DLLs, .so files
