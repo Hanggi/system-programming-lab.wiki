@@ -70,4 +70,7 @@ ELF header
 Section header table
 ```
 
+## 7.5 Symbols and Symbol Tables
+
+Each relocatable object module, _m_, has a symbol table that contains information about the symbols that are defined and referenced by _m_. In the context of a linker, there are three different kinds of symbols:
 
