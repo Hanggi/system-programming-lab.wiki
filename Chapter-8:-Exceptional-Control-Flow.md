@@ -20,4 +20,13 @@ Fault         Sync      Potentially recoverable error       Might return to curr
 Abort         Sync      Nonrecoverable error                Never returns
 ```
 
-
+Faults and Aborts
+```
+0           Divide error                 Fault
+13          General protection fault     Fault
+14          Page Fault                   Fault
+18          Machine check                Abort
+32~127      OS-defined exceptions        Interrupt or trap
+128         system call                  Trap
+129-255     OS-defined exceptions        Interrupt or trap
+```
