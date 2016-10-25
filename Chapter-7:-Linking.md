@@ -161,6 +161,13 @@ $ gcc -c main2.c
 $ gcc -static -o prog2c main2.o ./libvector.a
 ```
 
+* Static libraries (.a archive files)
+  * Concatenate related relocatable object files into a single file with an index
+(called an archive).
+  * Enhance linker so that it tries to resolve unresolved external references by looking for the symbols in one or more archives.
+  * If an archive member file resolves reference, link it into the executable.
+
+
 ### 7.6.3 How Linkers Use Static Libraries to Resolve References
 
 The ordering of libraries and object files on the command line is significant.
