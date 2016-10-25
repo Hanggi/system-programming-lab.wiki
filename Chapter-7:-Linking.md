@@ -52,3 +52,22 @@ Object files come in three forms:
 
 ELF: Executable and Linkable Format.
 
+
+## 7.4 Relocatable Object Files
+
+```
+ELF header
+.text
+.rodata
+.data
+.bss
+.symtab
+.rel.text
+.rel.data
+.debug
+.line
+.strtab
+Section header table
+```
+
+
