@@ -20,7 +20,7 @@ Fault         Sync      Potentially recoverable error       Might return to curr
 Abort         Sync      Nonrecoverable error                Never returns
 ```
 
-Faults and Aborts
+#### Faults and Aborts
 ```
 0           Divide error                 Fault
 13          General protection fault     Fault
@@ -30,3 +30,30 @@ Faults and Aborts
 128         system call                  Trap
 129-255     OS-defined exceptions        Interrupt or trap
 ```
+
+#### Linux/x86-64 System Calls
+###### Linux system call come from /usr/include/sys/syscall.h
+
+In IA32 system, system call pass from a trap named int _n_. _n_ may be one index of 256 exception table entry.   
+In history, system call provided by 128 (0x80).
+
+In Linux/IA32
+> eax: system call number   
+> ebx,ecx,edx,esi,edi,ebp up to 6 arbitrary arguments.
+
+In x86-64
+> %rax contains the syscall number   
+> %rdi, %rsi, %rdx, %r10, %r8, %r9   
+> On return from the system call, register %rcx and %r11 are destroyed, and %rax contains the return value.
+
+
+## 8.2 Processes
+
+The classic definition of a process is _an instance of a program in execution_.
+
+Process provides to the application two key  abstractions:
+
+* Logical control flow
+* Private address space
+
+
