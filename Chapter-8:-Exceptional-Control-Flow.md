@@ -56,4 +56,9 @@ Process provides to the application two key  abstractions:
 * Logical control flow
 * Private address space
 
+#### 8.2.5 Context Switches
+
+1. saves the context of the current process
+2. restores the saved context of some previously preempted process
+3. passes control to this newly restored process.
 
