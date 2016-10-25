@@ -175,9 +175,77 @@ void unsetenv(const char *name);
 
 A _signal_ is a small message that notifies a process that an event of some type has occurred in the system.
 
-The transfer of a signal to a destination process occurs in two distinct steps:
-1. _Sending a signal_
-2. _Receiving a signal_
+#### 8.5.1 Signal Terminology
+
+The transfer of a signal to a destination process occurs in two distinct steps:   
+1. _Sending a signal_   
+2. _Receiving a signal_   
+
+A signal that has been sent but not yet received is called a __pending signal__.
+
+#### 8.5.2 Sending Signals
+
+Unix systems provide a number of mechanisms for sending signals to processes. All of the mechanisms rely on the notion of a _process group_
+
+##### Process Groups
+
+The getpgrp function returns the process group ID of the current process.
+
+```c
+#include <unistd.h>
+
+pid_t getpgrp(void);
+// Returns: process group ID of calling process
+```
+
+A process can change the process group of itself or another process by using the setpgid function:
+
+```c
+#include <unistd.h>
+
+int setpgid(pid_t, pid, pid_t pgid);
+// Returns: 0 on success, -1 on error
+```
+
+##### Sending Signals with the /bin/kill Program
+
+Sends signal 9(SIGKILL) to process 15213.
+
+`$ /bin/kill -9 15213`
+
+Sends a SIGKILL signal to every process in process group 15213. by send a negative PID
+
+`$ /bin/kill -9 -15213`
+
+##### Sending Signals with the kill function
+
+Processes send signals to other processes (including themselves) by calling the _kill_ function.
+
+```c
+#include <sys/types.h>
+#include <signal.h>
+
+int kill(pid_t pid, int sig);
+// Returns: 0 if OK, -1 on error
+```
+
+##### Sending Signals with the alarm Function
+
+A process can send SIGALRM signals to itself by calling the alarm function.
+
+```c
+#include <unistd.h>
+
+unsigned int alarm(unsigned int secs);
+// Returns: remaining seconds of previous alarm, or 0 if no previous alarm.
+```
+
+#### 8.5.3 Receiving Signals
+
+
+
+
+
 
 
 
