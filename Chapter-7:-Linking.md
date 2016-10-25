@@ -262,8 +262,8 @@ an application dynamically, at either load-time or run-time
 >  * Standard C library (libc.so) usually dynamically linked.   
 >* Dynamic linking can also occur after program has begun(run-time linking).   
 >  * In Linux, this is done by calls to the dlopen() interface.   
->    * Distributing software.   
->    * High-performance web servers.   
->    * Runtime library interpositioning.   
+>     * Distributing software.   
+>     * High-performance web servers.   
+>     * Runtime library interpositioning.   
 >* Shared library routines can be shared by multiple processes.   
 >  * More on this when we learn about virtual memory   
