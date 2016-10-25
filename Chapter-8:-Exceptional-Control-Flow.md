@@ -113,9 +113,11 @@ If a parent process terminates without reaping its zombie children, then the ker
 #include <sys/wait.h>
 
 pid_t waitpid(pid_t pid, int *statusp, int options);
+// Returns: PID of child of OK, 0 (if WNOHANG), or -1 on error
 
-pid_t wait(int *statusp);
 // Calling wait(&status) is equivalent to calling waitpid(-1, &status, 0);
+pid_t wait(int *statusp);
+// Returns: PID of child if OK or -1 on error
 ```
 
 #### 8.4.4 Putting Processes to Sleep
@@ -125,6 +127,7 @@ The sleep function suspends a process for a specified period of time.
 #include <unistd.h>
 
 unsigned int sleep(unsigned int secs);
+// Returns: seconds left to sleep
 ```
 
 The pause function puts the calling function to sleep until a signal is received by the process.
@@ -132,6 +135,7 @@ The pause function puts the calling function to sleep until a signal is received
 #include <unistd.h>
 
 int pause(void);
+// Always returns -1
 ```
 
 #### 8.4.5 Loading and Running Programs
