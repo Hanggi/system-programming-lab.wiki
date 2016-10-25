@@ -44,4 +44,11 @@ step 2.__Relocation:__ Compilers and assemblers generate code and data sections 
 
 Object files come in three forms:
 
-1
+1. _Relocatable object file_: Contains binary code and data in a form that can be combined with other relocatable object files at compile time to create an executable object file.
+
+2. _Executable object file_: Contains binary code and data in a form that can be copied directly into memory and executed.
+
+3. _Shared object file_: A special type of relocatable object file that can be loaded into memory and linked dynamically, at either load time or run time.
+
+ELF: Executable and Linkable Format.
+
