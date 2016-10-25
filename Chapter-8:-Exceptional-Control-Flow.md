@@ -118,6 +118,21 @@ pid_t wait(int *statusp);
 // Calling wait(&status) is equivalent to calling waitpid(-1, &status, 0);
 ```
 
+#### 8.4.4
+
+The sleep function suspends a process for a specified period of time.
+```c
+#include <unistd.h>
+
+unsigned int sleep(unsigned int secs);
+```
+
+The pause function puts the calling function to sleep until a signal is received by the process.
+```c
+#include <unistd.h>
+
+int pause(void);
+```
 
 
 
