@@ -242,6 +242,35 @@ unsigned int alarm(unsigned int secs);
 
 #### 8.5.3 Receiving Signals
 
+```c
+#include <signal.h>
+typedef void(*sighandler_t)(int)
+
+sighandler_t signal(int signum, sighandler_t handler);
+// Returns: pointer to previous handler if OK, SIG_ERR on error(does not set errno)
+```
+
+Example:
+
+```c
+#include <signal.h>
+
+int handler(int sig) { /* signal handler */ }
+
+int main(int argc, char *argv[]) {
+  struct sigaction sa;
+
+  sa.sa_flags = 0;
+  sigemptyset(&sa.sa_mask);
+  sa.sa_handler = handler;
+
+  if (sigaction(SIGINT, &sa, NULL) == -1) { /* error */ }
+  ...
+}
+```
+
+
+
 
 
 
