@@ -82,6 +82,7 @@ Each relocatable object module, _m_, has a symbol table that contains informatio
 ## 7.6 Symbol Resolution
 
 Given this notion of strong and weak symbols, Linux linkers use the following rules for dealing with duplicate symbol names:
-     1) Multiple strong symbols with the same name are not allowed.
-     2) Given a strong symbol and multiple weak symbols with the same name, choose the strong symbol.
-     3) Given multiple weak symbols with the same name, choose any of the weak symbols.
+
+     1) Multiple strong symbols with the same name are not allowed.   
+     2) Given a strong symbol and multiple weak symbols with the same name, choose the strong symbol.   
+     3) Given multiple weak symbols with the same name, choose any of the weak symbols.   
