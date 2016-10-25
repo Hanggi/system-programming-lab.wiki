@@ -118,7 +118,7 @@ pid_t wait(int *statusp);
 // Calling wait(&status) is equivalent to calling waitpid(-1, &status, 0);
 ```
 
-#### 8.4.4
+#### 8.4.4 Putting Processes to Sleep
 
 The sleep function suspends a process for a specified period of time.
 ```c
@@ -134,6 +134,34 @@ The pause function puts the calling function to sleep until a signal is received
 int pause(void);
 ```
 
+#### 8.4.5 Loading and Running Programs
+
+```c
+#include <unistd.h>
+
+int execve(cont char *filename, const char *argv[], const char *envp[]);
+```
+
+Linux provides several functions for manipulating the environment array:
+
+```c
+#include <stdlib.h>
+
+char *getenv(const char *name);
+// The __getenv__ function searches the environment array for a string _name=value_. If found, it returns a pointer to _value_; otherwise, it return NULL.
+```
+
+unsetenv() deletes it and setenv() replaces _oldvalue_ with newvalue, but only if overwrite is nonzero.
+
+If name does not exist, then setenv adds name=newvalue to the array.
+
+```c
+#include <stdlib.h>
+
+int setenv(const char *name, const char * newvalue, int overwrite); // Returns: 0 on success, -1 on error
+
+void unsetenv(const char *name); // Returns: nothing
+```
 
 
 
