@@ -33,14 +33,14 @@ $ ./prog
 
 #### Why Linkers?
 > __Modularity__    
->     Program can be written as a collection of smaller source files, rather than one
+> - Program can be written as a collection of smaller source files, rather than one
 monolithic mass.    
->     Can build libraries of common functions.    
+> - Can build libraries of common functions.    
 >     
 > __Efficiency__    
 > Time: Separate compilation    
->     Change one source file, compile, and then relink.    
->     No need to recompile other source files.    
+> * Change one source file, compile, and then relink.    
+> * No need to recompile other source files.    
 
 ## 7.2 Static Linking
 
