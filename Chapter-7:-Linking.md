@@ -57,9 +57,9 @@ step 1.__Symbol resolution:__ The purpose of symbol resolution is to associate e
 
 step 2.__Relocation:__ Compilers and assemblers generate code and data sections that start at address 0. The linker relocate these sections by associating a memory location with each symbol definition, and then modifying all of the references to those symbols so that they point to this memory location.
 
-> Merges separate code and data sections into single sections
-> Relocates symbols from their relative locations in the .o files to their final absolute memory locations in the executable.
-> Updates all references to these symbols to reflect their new positions.
+> * Merges separate code and data sections into single sections
+> * Relocates symbols from their relative locations in the .o files to their final absolute memory locations in the executable.
+> * Updates all references to these symbols to reflect their new positions.
 
 ## 7.3 Object Files
 
