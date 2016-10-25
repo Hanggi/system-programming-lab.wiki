@@ -36,4 +36,12 @@ $ ./prog
 
 To build the executable, the linker must perform two main task:
 
-_
+step 1.__Symbol resolution:__ The purpose of symbol resolution is to associate each symbol reference with exactly one symbol _definition_.
+
+step 2.__Relocation:__ Compilers and assemblers generate code and data sections that start at address 0. The linker relocate these sections by associating a memory location with each symbol definition, and then modifying all of the references to those symbols so that they point to this memory location.
+
+## 7.3 Object Files
+
+Object files come in three forms:
+
+1
