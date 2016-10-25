@@ -70,16 +70,18 @@ Object files come in three forms:
 > * Contains code and data in a form that can be combined with other relocatable   
 object files to form executable object file.   
 >   * Each .o file is produced from exactly one source (.c) file   
-> * Executable object file (a.out file)   
->   * Contains code and data in a form that can be copied directly into memory and
-then executed.   
-> * Shared object file (.so file)   
->   * Special type of relocatable object file that can be loaded into memory and linked dynamically, at either load time or run-time.   
->   * Called Dynamic Link Libraries (DLLs) by Windows   
+ 
+
 
 2. _Executable object file_: Contains binary code and data in a form that can be copied directly into memory and executed.
 
+> * Contains code and data in a form that can be copied directly into memory and
+then executed.  
+
 3. _Shared object file_: A special type of relocatable object file that can be loaded into memory and linked dynamically, at either load time or run time.
+
+> * Special type of relocatable object file that can be loaded into memory and linked dynamically, at either load time or run-time.   
+> * Called Dynamic Link Libraries (DLLs) by Windows   
 
 __ELF__: Executable and Linkable Format.
 
