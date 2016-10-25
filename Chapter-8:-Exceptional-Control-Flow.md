@@ -253,23 +253,6 @@ sighandler_t signal(int signum, sighandler_t handler);
 Example:
 
 ```c
-#include <signal.h>
-
-int handler(int sig) { /* signal handler */ }
-
-int main(int argc, char *argv[]) {
-  struct sigaction sa;
-
-  sa.sa_flags = 0;
-  sigemptyset(&sa.sa_mask);
-  sa.sa_handler = handler;
-
-  if (sigaction(SIGINT, &sa, NULL) == -1) { /* error */ }
-  ...
-}
-```
-or
-```c
 #include ...
 
 void sigint_handler(int sig) /* SIGINT handler */
@@ -288,6 +271,60 @@ int main()
 
     return 0;
 }
+```
+
+#### 信号处理问题
+
+* 待处理信号被阻塞
+* 待处理信号不会排队等待
+* 系统调用可以被中断
+
+_不可以用信号来对其他进程中发生的事件计数。_
+
+#### 可移植的信号处理
+
+不同系统之间，信号处理语义的差异是Unix信号处理的一个缺陷。
+为了处理这个问题，Posix标准定义了 sigaction 函数。
+
+```c
+#include <signal.h>
+
+int sigaction(int signum, struct sigaction *act, struct sigaction *oldact);
+```
+
+当然最好用 Signal 封装一下。
+
+```c
+#include <signal.h>
+
+int handler(int sig) { /* signal handler */ }
+
+int main(int argc, char *argv[]) {
+    struct sigaction sa;
+
+    sa.sa_flags = 0;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_handler = handler;
+
+    if (sigaction(SIGINT, &sa, NULL) == -1) { /* error */ }
+    ...
+}
+```
+
+#### 8.5.4 Blocking and Unblocking Signals
+
+```c
+#include <signal.h>
+
+int sigprocmask(int how, const sigset_t *set, sigset_t *oldset);
+int sigemptyset(sigset_t *set);
+int sigfillset(sigset_t *set);
+int sigaddset(sigset_t *set, int signum);
+int sigdelset(sigset_t *set, int signum);
+// Returns: 0 if OK, -1 on error
+
+int sigismember();
+// Returns: 1 if member, 0 if not, 01 on error
 ```
 
 
