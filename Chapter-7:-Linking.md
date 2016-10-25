@@ -108,8 +108,21 @@ Section header table
 Each relocatable object module, _m_, has a symbol table that contains information about the symbols that are defined and referenced by _m_. In the context of a linker, there are three different kinds of symbols:
 
 * _Global symbols:_
+
+> Symbols defined by module m that can be referenced by other modules.   
+> Example: non-static C functions and non-static global variables.
+
 * _External:_
+
+> Global symbols that are referenced by module m but defined by some
+other module.   
+> Example: declarations marked with the _external_ attribute.
+
 * _Local symbols:_
+
+> Symbols that are defined and referenced exclusively by module m.   
+> Example: C functions and variables defined with the _static_ attribute.   
+> Remember: local linker symbols are not local program variables!   
 
 
 ## 7.6 Symbol Resolution
