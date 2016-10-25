@@ -5,7 +5,7 @@ organized in 8-bit chunks called bytes.
 
 ## 1.2 Programs Are Translated by Other Programs into Different Forms
 
-Assambly: `gcc -S hello.s hell.c`
+Assambly: `gcc -S hello.s hell.c`   
 Optimize: `gcc -O2 -o hello hello.c`
 
 ## 1.3 It Pays to Understand How Compilation Systems Work
