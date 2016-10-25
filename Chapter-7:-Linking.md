@@ -38,9 +38,12 @@ monolithic mass.
 > - Can build libraries of common functions.    
 >     
 > __Efficiency__    
-> Time: Separate compilation    
-> * Change one source file, compile, and then relink.    
-> * No need to recompile other source files.    
+> * Time: Separate compilation    
+>   * Change one source file, compile, and then relink.    
+>   * No need to recompile other source files.    
+> * Space: Libraries    
+>   * Common functions can be aggregated into a single file...    
+>   * Yet executable files and running memory images contain only code for the functions they actually use.
 
 ## 7.2 Static Linking
 
