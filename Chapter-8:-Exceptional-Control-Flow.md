@@ -8,3 +8,7 @@ Each type of possible exception in a system is assigned a unique nonnegative int
 At system boot time (when the computer is reset or powered on), the operating system allocates and initializes a jump table called an __exception table__.
 
 The exception number is an index into the exception table, whose starting address is contained in a special CPU register called the __exception table base register__.
+
+----------------------------
+
+Exceptions can be divided into four classes: _interrupts_, _traps_, _faults_, and _aborts_.
