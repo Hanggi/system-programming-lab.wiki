@@ -62,3 +62,18 @@ Process provides to the application two key  abstractions:
 2. restores the saved context of some previously preempted process
 3. passes control to this newly restored process.
 
+## 8.3 System Call Error Handling
+
+When Unix system-level functions encounter an error, they typically return -1 and set the global integer variable errno to indicate what went wrong.
+
+## 8.4 Process Control
+
+Each process has a unique positive(nonzero) process ID (PID)
+
+```c
+#include <sys/types.h>
+#include <unistd.h>
+
+pid_t getpid(void);
+pid_t getppid(void);
+```
