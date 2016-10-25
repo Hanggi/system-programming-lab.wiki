@@ -106,11 +106,16 @@ pid_t fork(void);
 
 A terminated process that has not yet been reaped is called a _zombie_.
 
+If a parent process terminates without reaping its zombie children, then the kernel arranges for the init process to reap them.
+
 ```c
 #include <sys/types.h>
 #include <sys/wait.h>
 
 pid_t waitpid(pid_t pid, int *statusp, int options);
+
+pid_t wait(int *statusp);
+// Calling wait(&status) is equivalent to calling waitpid(-1, &status, 0);
 ```
 
 
