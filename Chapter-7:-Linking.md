@@ -86,3 +86,32 @@ Given this notion of strong and weak symbols, Linux linkers use the following ru
 1. Multiple strong symbols with the same name are not allowed.   
 2. Given a strong symbol and multiple weak symbols with the same name, choose the strong symbol.   
 3. Given multiple weak symbols with the same name, choose any of the weak symbols.   
+
+
+### 7.6.2 Linking with Static Libraries
+
+To create a static library of these functions, we would use the _AR_ tool as follows:
+
+```
+$ gcc -c addvec.c multvec.c
+$ ar rcs libvector.a addvec.o multvec.o
+```
+About AR:
+```
+$ ar t libxxx.a
+显示库文件中有哪些目标文件，只显示名称。
+$ ar tv libxxx.a
+显示库文件中有哪些目标文件，显示文件名、时间、大小等详细信息。
+$ nm -s libxxx.a
+显示库文件中的索引表。
+$ ranlib libxxx.a
+为库文件创建索引表。
+```
+
+To build the executable, we would compile and link the input files main2.o and libvector.a:
+
+```
+$ gcc -c main2.c
+$ gcc -static -o prog2c main2.o ./libvector.a
+```
+
