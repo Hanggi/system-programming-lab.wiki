@@ -68,6 +68,7 @@ When Unix system-level functions encounter an error, they typically return -1 an
 
 ## 8.4 Process Control
 
+#### Obtaining Process IDs
 Each process has a unique positive(nonzero) process ID (PID)
 
 ```c
@@ -75,5 +76,44 @@ Each process has a unique positive(nonzero) process ID (PID)
 #include <unistd.h>
 
 pid_t getpid(void);
-pid_t getppid(void);
+pid_t getppid(void);     // parent pid
 ```
+return an integer value of type pid_t, which on Linux systems is defined in _types.h_ as an _int_.
+
+#### Creating and Terminating Processes
+
+Process is in one of three states:
+ * _Running_:
+ * _Stopped_:
+ * _Terminated_:
+
+```c
+#include <stdlib.h>
+
+void exit(int status);
+```
+
+A _parent process_ creates a new running _child process_ by calling the fork function.
+
+```c
+#include <sys/types.h>
+#include <unistd.h>
+
+pid_t fork(void);
+```
+
+#### 8.4.3 Reaping Child Processes
+
+A terminated process that has not yet been reaped is called a _zombie_.
+
+```c
+#include <sys/types.h>
+#include <sys/wait.h>
+
+pid_t waitpid(pid_t pid, int *statusp, int options);
+```
+
+
+
+
+
