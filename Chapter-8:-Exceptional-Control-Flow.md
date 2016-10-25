@@ -140,6 +140,7 @@ int pause(void);
 #include <unistd.h>
 
 int execve(cont char *filename, const char *argv[], const char *envp[]);
+// Does not return if OK; returns -1 on error
 ```
 
 Linux provides several functions for manipulating the environment array:
@@ -147,8 +148,9 @@ Linux provides several functions for manipulating the environment array:
 ```c
 #include <stdlib.h>
 
-char *getenv(const char *name);
 // The __getenv__ function searches the environment array for a string _name=value_. If found, it returns a pointer to _value_; otherwise, it return NULL.
+char *getenv(const char *name);
+// Returns: pointer to name if it exists, NULL if no match.
 ```
 
 unsetenv() deletes it and setenv() replaces _oldvalue_ with newvalue, but only if overwrite is nonzero.
@@ -158,9 +160,11 @@ If name does not exist, then setenv adds name=newvalue to the array.
 ```c
 #include <stdlib.h>
 
-int setenv(const char *name, const char * newvalue, int overwrite); // Returns: 0 on success, -1 on error
+int setenv(const char *name, const char * newvalue, int overwrite);
+// Returns: 0 on success, -1 on error
 
-void unsetenv(const char *name); // Returns: nothing
+void unsetenv(const char *name);
+// Returns: nothing
 ```
 
 
