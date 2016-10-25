@@ -14,10 +14,10 @@ The exception number is an index into the exception table, whose starting addres
 Exceptions can be divided into four classes: _interrupts_, _traps_, _faults_, and _aborts_.
 
 ```
-Interrupt            Async            Signal from I/O device                     Always returns to next instruction
-Trap                 Sync             Intentional exception                      Always returns to next instruction
-Fault                Sync             Potentially recoverable error              Might return to current instruction
-Abort                Sync             Nonrecoverable error                       Never returns
+Interrupt       Async       Signal from I/O device                Always returns to next instruction
+Trap            Sync        Intentional exception                 Always returns to next instruction
+Fault           Sync        Potentially recoverable error         Might return to current instruction
+Abort           Sync        Nonrecoverable error                  Never returns
 ```
 
 
