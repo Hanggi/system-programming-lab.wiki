@@ -169,4 +169,57 @@ ELF defines 32 different relocation types, many quite arcane. We are concerned w
 
 ## 7.8 Executable Object Files
 
+```
+ELF header
+Segment header table (required for executables)
+.text section
+.rodata section
+.data section
+.bss section
+.symtab section
+.rel.txt section
+.rel.data section
+.debug section
+Section header table
+```
 
+* Elf header
+  * Word size, byte ordering, file type (.o, exec, .so),
+machine type, etc.
+
+* Segment header table
+  * Page size, virtual addresses memory segments (sections), segment sizes.
+
+* .text section
+  * Code
+
+* .rodata section
+  * Read only data: jump tables, ...
+
+* .data section
+  * Initialized global variables
+
+* .bss section
+  * Uninitialized global variables
+  * “Block Started by Symbol”
+  * “Better Save Space”
+  * Has section header but occupies no space
+
+* .symtab section
+  * Symbol table
+  * Procedure and static variable names 
+  * Section names and locations
+
+* .rel.text section
+  * Relocation info for .text section
+  * Addresses of instructions that will need to be modified in the executable
+  * Instructions for modifying.
+
+* .rel.data section
+  * Relocation info for .data section
+  * Addresses of pointer data that will need to be modified in the merged executable
+  
+* .debug section
+  * Info for symbolic debugging (gcc -g)
+  * Section header table
+  * Offsets and sizes of each section
