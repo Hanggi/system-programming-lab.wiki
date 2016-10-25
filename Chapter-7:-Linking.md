@@ -31,6 +31,11 @@ execute
 $ ./prog
 ```
 
+#### Why Linkers?
+> Modularity
+>     Program can be written as a collection of smaller source files, rather than one
+monolithic mass.
+>     Can build libraries of common functions.
 
 ## 7.2 Static Linking
 
@@ -50,7 +55,7 @@ Object files come in three forms:
 
 3. _Shared object file_: A special type of relocatable object file that can be loaded into memory and linked dynamically, at either load time or run time.
 
-ELF: Executable and Linkable Format.
+__ELF__: Executable and Linkable Format.
 
 
 ## 7.4 Relocatable Object Files
@@ -133,5 +138,7 @@ ELF defines 32 different relocation types, many quite arcane. We are concerned w
 * __R_X86_64_PC32__: Relocate a reference that uses a 32-bit PC-relative address.
 * __R_X86_64_32__: Relocate a reference that uses a 32-bit absolute address.
 
+
+## 7.8 Executable Object Files
 
 
