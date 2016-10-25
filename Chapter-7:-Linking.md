@@ -35,3 +35,5 @@ $ ./prog
 ## 7.2 Static Linking
 
 To build the executable, the linker must perform two main task:
+
+_
