@@ -115,3 +115,23 @@ $ gcc -c main2.c
 $ gcc -static -o prog2c main2.o ./libvector.a
 ```
 
+### 7.6.3 How Linkers Use Static Libraries to Resolve References
+
+The ordering of libraries and object files on the command line is significant.
+
+
+## 7.7 Relocation
+
+Relocation consists of two steps:
+
+1. _Relocating sections and symbol definitions_
+
+2. _Relocating symbol references within sections_.
+
+ELF defines 32 different relocation types, many quite arcane. We are concerned with only the two most basic relocation types:
+
+* __R_X86_64_PC32__: Relocate a reference that uses a 32-bit PC-relative address.
+* __R_X86_64_32__: Relocate a reference that uses a 32-bit absolute address.
+
+
+
