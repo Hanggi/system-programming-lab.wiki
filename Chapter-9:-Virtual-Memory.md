@@ -44,27 +44,27 @@ At any point in time, the set of virtual pages is partitioned into three disjoin
 
 ## 9.11 Common Memory-Related Bugs in C Programs
 
-#### 9.11.1 Dereferencing Bad Pointers
+#### 9.11.1 Dereferencing Bad Pointers 间接引用坏指针
 
-#### 9.11.2 Reading Uninitialized Memory
+#### 9.11.2 Reading Uninitialized Memory 读未初始化的存储器
 
 malloc 没有初始化指针，calloc才会初始化指针。
 
-#### 9.11.3 Allowing Stack Buffer Overflows
+#### 9.11.3 Allowing Stack Buffer Overflows 允许栈缓冲区溢出
 
-#### 9.11.4 Assuming That Pointers and the Objects They Point to Are the Same Size
+#### 9.11.4 Assuming That Pointers and the Objects They Point to Are the Same Size 以为指针和它们指向的对象是相同大小的
 
-#### 9.11.5 Making Off-by-One Errors
+#### 9.11.5 Making Off-by-One Errors 造成错位错误
 
-#### 9.11.6 Referencing a Pointer Instead of the Object It Points To
+#### 9.11.6 Referencing a Pointer Instead of the Object It Points To 引用指针，而不是它所指向的对象
 
-#### 9.11.7 Misunderstanding Pointer Arithmetic
+#### 9.11.7 Misunderstanding Pointer Arithmetic 误解指针运算
 
-#### 9.11.8 Referencing Nonexistent Variables
+#### 9.11.8 Referencing Nonexistent Variables 引用不存在的变量
 
-#### 9.11.9 Referencing Data in Free Heap Blocks
+#### 9.11.9 Referencing Data in Free Heap Blocks 引用空闲堆块中的数据
 
-#### 9.11.10 Introducing Memory Leaks
+#### 9.11.10 Introducing Memory Leaks 引起存储器泄漏
 
 
 
