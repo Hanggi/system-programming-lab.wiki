@@ -42,19 +42,19 @@ At any point in time, the set of virtual pages is partitioned into three disjoin
 
 A page hit:
 
-step 1. The processor generates a virtual address and sends it to the MMU.
-step 2. The MMU generates the PTE address and requests it from the cache/main memory.
-step 3. The cache/main memory returns the PTE to the MMU.
-step 4. The MMU constructs the physical address and sends it to the cache/main memory.
-step 5. The cache/main memory returns the requested data word to the processor.
+step 1. The processor generates a virtual address and sends it to the MMU.   
+step 2. The MMU generates the PTE address and requests it from the cache/main memory.   
+step 3. The cache/main memory returns the PTE to the MMU.   
+step 4. The MMU constructs the physical address and sends it to the cache/main memory.   
+step 5. The cache/main memory returns the requested data word to the processor.   
 
 A page fault
 
-step 1 to 3. The same.
-step 4. The valid bit in the PTE is zero, so the MMU triggers an exception, which transfers control in the CPU to a page fault exception handler in the operating system kernel.
-step 5. The fault handler identifies a victim page in physical memory, and if that page has been modified, pages it out to disk.
-step 6. The fault handler pages in the new page and updates the PTE in memory.
-step 7. The fault handler returns to the original process, causing the faulting instruction to be restarted.
+step 1 to 3. The same.   
+step 4. The valid bit in the PTE is zero, so the MMU triggers an exception, which transfers control in the CPU to a page fault exception handler in the operating system kernel.   
+step 5. The fault handler identifies a victim page in physical memory, and if that page has been modified, pages it out to disk.   
+step 6. The fault handler pages in the new page and updates the PTE in memory.   
+step 7. The fault handler returns to the original process, causing the faulting instruction to be restarted.   
 
 ## 9.10 Garbage Collection
 
