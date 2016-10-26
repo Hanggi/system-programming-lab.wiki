@@ -42,6 +42,34 @@ At any point in time, the set of virtual pages is partitioned into three disjoin
 
 ## 9.10 Garbage Collection
 
+## 9.11 Common Memory-Related Bugs in C Programs
+
+#### 9.11.1 Dereferencing Bad Pointers
+
+#### 9.11.2 Reading Uninitialized Memory
+
+malloc 没有初始化指针，calloc才会初始化指针。
+
+#### 9.11.3 Allowing Stack Buffer Overflows
+
+#### 9.11.4 Assuming That Pointers and the Objects They Point to Are the Same Size
+
+#### 9.11.5 Making Off-by-One Errors
+
+#### 9.11.6 Referencing a Pointer Instead of the Object It Points To
+
+#### 9.11.7 Misunderstanding Pointer Arithmetic
+
+#### 9.11.8 Referencing Nonexistent Variables
+
+#### 9.11.9 Referencing Data in Free Heap Blocks
+
+#### 9.11.10 Introducing Memory Leaks
+
+
+
+
+
 
 
 
