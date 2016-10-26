@@ -40,6 +40,8 @@ At any point in time, the set of virtual pages is partitioned into three disjoin
 
 ## 9.6 Address Translation
 
+## 9.10 Garbage Collection
+
 
 
 
